@@ -19,9 +19,15 @@ python3 -m unittest -v         # Run the 10 automated tests
 | Western Union | $1.99 fee + the exchange-rate difference between the modeled ₹91.5081 per dollar and the current exchange rate |
 | USDC on Solana | 0.1% modeled Binance buy fee + the fee paid on a recent USDC transfer + 0.1% modeled Binance sell fee |
 
-The CLI finds a successful recent transfer on the Solana network, links to it, and uses Coinbase’s live SOL price to convert its network fee to dollars.
+Provider fees are modeled estimates. Actual costs can vary with provider pricing, exchange withdrawal fees, taxes, and account setup.
 
-The comparison uses modeled provider fees. Actual costs can vary with provider pricing, exchange withdrawal fees, taxes, and account setup. The app checks the transfer and timestamp, and the explorer link lets you verify the sample.
+## Architecture
+
+`borderless.py` validates the amount, calculates the three estimates, and prints the comparison. `live_rates.py` reads the USD/INR rate from Frankfurter, the SOL price from Coinbase, and the fee from a successful USDC transfer in the last 24 hours. 
+
+## Security
+
+Borderless reads public data over HTTPS. It requires no credentials or private keys and never signs or sends a transaction. External services can return incomplete or inaccurate data. The app checks the transfer and timestamp.
 
 ## Demo
 
