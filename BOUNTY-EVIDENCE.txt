@@ -1,0 +1,45 @@
+Borderless | Functional Front End bounty evidence
+
+$ python3 borderless.py 500
+Borderless | U.S. to India | Budget: $500.00 USD
+Modeled estimates. Table amounts are USD equivalent.
+Method                Est. cost    Est. received
+Bank wire                $55.00          $445.00
+Western Union             $8.50          $491.50
+USDC on Solana            $1.00          $499.00
+
+Wire model: $40.00 outgoing + $5.00 incoming + 2% of $500.00 ($10.00).
+Western Union model: 91.5081 INR/USD and a $1.99 fee.
+USD/INR reference: 92.72 (Frankfurter, 2026-11-30).
+USDC model: buy and sell fees are 0.1% each on Binance.
+
+Fee paid on a recent USDC transfer: 10,000 lamports (0.000010000 SOL)
+Transfer time: 2026-11-30 09:59:01 UTC
+Transaction: https://explorer.solana.com/tx/2sAxBE7b3p1bR4hRH6z8HVCWb469EU5aMMQJstd759cuRTwjAz9iWbxj5HwAw8vDEM9ku4PEScXFzQVijKU7Pueh
+Network fee in USD: $0.000711
+SOL price: $71.14 USD per SOL (live Coinbase spot).
+This is a fee estimate. No money was sent.
+Exit status: 0
+
+$ python3 borderless.py 0
+usage: borderless.py [-h] amount
+borderless.py: error: argument amount: Enter $0.01 to $1,000,000 in whole cents.
+Exit status: 2
+
+$ python3 -m unittest -v
+test_backup_server_recovers_after_primary_rejects_block (test_borderless.BorderlessTests) ... ok
+test_checks_24_hour_window (test_borderless.BorderlessTests) ... ok
+test_comparison_uses_the_solana_fee (test_borderless.BorderlessTests) ... ok
+test_fee_can_exceed_budget (test_borderless.BorderlessTests) ... ok
+test_ignores_invalid_or_unrelated_payments (test_borderless.BorderlessTests) ... ok
+test_invalid_amount_never_contacts_solana (test_borderless.BorderlessTests) ... ok
+test_lookup_failure_keeps_other_estimates (test_borderless.BorderlessTests) ... ok
+test_only_solana_is_down (test_borderless.BorderlessTests) ... ok
+test_plain_transfer_checks_source_mint (test_borderless.BorderlessTests) ... ok
+test_skips_incomplete_record_in_same_block (test_borderless.BorderlessTests) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.015s
+
+OK
+Exit status: 0
